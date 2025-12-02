@@ -2,8 +2,6 @@ const axios = require('axios');
 
 const OPENWEATHER_KEY = process.env.OPENWEATHER_API_KEY;
 
-// helper: get current weather + tomorrow forecast (One Call API could be used,
-// but for clarity we use Current Weather and 1-day forecast via One Call if needed)
 async function getWeatherForCity(city) {
   if (!OPENWEATHER_KEY) throw new Error('OpenWeather API key not set');
 

@@ -17,8 +17,6 @@ if (!LIVEKIT_KEY || !LIVEKIT_SECRET) {
   console.warn('LIVEKIT_API_KEY or LIVEKIT_API_SECRET not set — room token endpoints will fail.');
 }
 
-// Endpoint: create join token for a user to join a given room
-// async /token handler — paste into backend/src/server.js (replace old /token)
 app.get('/token', async (req, res) => {
   const { identity = 'user-' + Math.random().toString(36).slice(2,9), room = 'weather-room' } = req.query;
 
@@ -61,12 +59,10 @@ app.get('/token', async (req, res) => {
 });
 
 
-// Optional REST fallback: POST /weather { "text":"What's the weather in Mumbai?" }
 app.post('/weather', async (req, res) => {
   const { text } = req.body;
   if (!text) return res.status(400).json({ error: 'text required' });
 
-  // naive city extraction: look for "in X" or last word
   let city = null;
   const inMatch = text.match(/in ([A-Za-z\s\-]+)/i);
   if (inMatch) city = inMatch[1].trim();
